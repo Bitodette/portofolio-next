@@ -12,6 +12,11 @@ export interface Project {
   problem?: string;
   specs?: ProjectSpec[];
   result?: string;
+  // "{link}" in result is replaced with this link
+  resultLink?: {
+    label: string;
+    href: string;
+  };
   plain?: string;
   images?: string[];
   certificate?: string;
@@ -27,6 +32,44 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "01",
+    name: "Spendio",
+    desc: "A personal finance tracker for accounts, transactions, transfers, budgets, recurring bills, and savings goals.",
+    year: "2026",
+    plain: "Spendio is an app for managing personal finances. I can add bank accounts, e-wallets, and cash; record income and expenses; move money between accounts; set budgets; schedule repeating bills; and save toward a goal. The dashboard shows my balance, my income and expenses, and where my money went this month.",
+    why: "I wanted one place to see where my money went without updating a spreadsheet. It also gave me a reason to build a real backend: an API, a database schema, and auth that I control from end to end.",
+    problem: "Spreadsheets get messy when money moves between accounts and bills repeat. Spendio keeps everything connected, so a transaction updates the right balance and the monthly summary at the same time.",
+    specs: [
+      {
+        label: "The app",
+        detail: "Next.js 16 with the App Router, React 19, and Tailwind CSS 4. The dashboard, transactions, accounts, categories, budgets, recurring, and savings pages are all built.",
+      },
+      {
+        label: "Backend",
+        detail: "An Express 5 API with PostgreSQL 17 and Drizzle ORM. Types and Zod schemas live in a shared workspace package, so the web app and the API validate requests against the same contract.",
+      },
+      {
+        label: "Balances",
+        detail: "Money is stored as numeric(16,2) and handled as strings in TypeScript, and balance updates run in SQL inside one database transaction. A transfer or expense cannot leave an account balance drifting or add floating-point rounding.",
+      },
+      {
+        label: "Login",
+        detail: "Better Auth handles email/password with verification and password reset, plus optional Google sign-in. Every /api/v1 route requires an authenticated session.",
+      },
+      {
+        label: "Testing & deploy",
+        detail: "Vitest covers money handling, date helpers, email rendering, and API responses. In production the API runs as a systemd service behind nginx on AWS EC2, with PostgreSQL in Docker.",
+      },
+    ],
+    result: "Spendio is live {link}. The whole stack is mine: the Next.js app, the Express API, the Postgres schema, and the deployment. Building it taught me a lot about auth, database transactions, and keeping money numbers correct.",
+    resultLink: { label: "here", href: "https://spendio.farriiedd.dev" },
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Express", "PostgreSQL", "Drizzle ORM", "Better Auth", "Docker"],
+    links: [
+      { label: "Live demo", href: "https://spendio.farriiedd.dev" },
+      { label: "Source code", href: "https://github.com/Bitodette/spendio" },
+    ],
+  },
+  {
+    id: "02",
     name: "Stepback Store",
     desc: "An online store backend covering carts, checkout with tax and shipping, Midtrans payments, and order status updates.",
     year: "2025",
@@ -72,43 +115,6 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "Live site", note: "not deployed yet" },
-      { label: "Source code", note: "private repo" },
-    ],
-  },
-  {
-    id: "02",
-    name: "Spendio",
-    desc: "A personal expense tracker for accounts, transactions, budgets, recurring bills, and savings goals.",
-    year: "2026",
-    plain: "Spendio is an app for tracking my own money. I can add accounts, record income and expenses, set budgets, schedule repeating bills, and save toward a goal. The dashboard shows my balance and where my money went this month.",
-    why: "I wanted one place to see where my money went without updating a spreadsheet. It also gave me a reason to build a real backend instead of relying on Supabase.",
-    problem: "Spreadsheets get messy when money moves between accounts and bills repeat. Spendio keeps everything connected, so a transaction updates the right balance and the monthly summary at the same time.",
-    specs: [
-      {
-        label: "The app",
-        detail: "Next.js with Tailwind CSS. The dashboard, transactions, accounts, budgets, recurring bills, and savings pages are all built.",
-      },
-      {
-        label: "Backend",
-        detail: "Express and PostgreSQL, connected with Drizzle ORM. Shared Zod schemas keep request and response types in sync with the frontend.",
-      },
-      {
-        label: "Balances",
-        detail: "Every transaction runs in one database transaction, so two changes at once cannot make an account balance drift.",
-      },
-      {
-        label: "Login",
-        detail: "Better Auth handles email/password and Google login, and keeps the old Supabase passwords working.",
-      },
-      {
-        label: "Testing",
-        detail: "Unit tests and API smoke tests cover login, permissions, transfers, concurrent transactions, and pagination. CI runs them on every push.",
-      },
-    ],
-    result: "The rebuilt version works locally, but my real data is still on Supabase. The migration and cutover are the next step, and the backend is planned for Oracle Cloud. This project taught me a lot about auth, database transactions, and keeping money numbers correct.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Express", "PostgreSQL", "Drizzle ORM", "Better Auth", "Docker"],
-    links: [
-      { label: "Live demo", note: "runs locally" },
       { label: "Source code", note: "private repo" },
     ],
   },

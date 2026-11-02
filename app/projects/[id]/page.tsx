@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
@@ -95,6 +96,48 @@ export default async function ProjectDetail(
             {project.desc}
           </p>
 
+          {project.links && project.links.length > 0 && (
+            <section className="mt-8">
+              <p className={`${jetbrainsMono.className} ${sectionLabel}`}>
+                Links
+              </p>
+              <div className="flex flex-col items-start gap-2">
+                {project.links.map((link) =>
+                  link.href ? (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group text-[#c15f3c] hover:text-[#a04d30] transition-colors inline-flex items-center gap-2"
+                    >
+                      <span className={`${fraunces.className} text-xl`}>
+                        {link.label}
+                      </span>
+                      <ArrowTopRightOnSquareIcon className="size-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
+                    </a>
+                  ) : (
+                    <span
+                      key={link.label}
+                      aria-disabled="true"
+                      title={link.note}
+                      className="inline-flex items-center gap-2 text-[#b5ad99] select-none cursor-not-allowed"
+                    >
+                      <span className={`${fraunces.className} text-xl line-through decoration-[#d5cfc0]`}>
+                        {link.label}
+                      </span>
+                      {link.note && (
+                        <em className={`${jetbrainsMono.className} text-xs not-italic`}>
+                          ({link.note})
+                        </em>
+                      )}
+                    </span>
+                  )
+                )}
+              </div>
+            </section>
+          )}
+
           {project.plain && (
             <ProjectSection label="In a nutshell">
               <p className={`${inter.className} text-lg text-gray-600 leading-relaxed`}>
@@ -145,7 +188,21 @@ export default async function ProjectDetail(
           {project.result && (
             <ProjectSection label="Result">
               <p className={`${inter.className} text-lg text-gray-600 leading-relaxed`}>
-                {project.result}
+                {project.result.split("{link}").map((part, index, parts) => (
+                  <Fragment key={index}>
+                    {part}
+                    {index < parts.length - 1 && project.resultLink && (
+                      <a
+                        href={project.resultLink.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#c15f3c] underline decoration-[#c15f3c]/40 underline-offset-4 hover:text-[#a04d30] hover:decoration-[#a04d30] transition-colors"
+                      >
+                        {project.resultLink.label}
+                      </a>
+                    )}
+                  </Fragment>
+                ))}
               </p>
             </ProjectSection>
           )}
@@ -167,48 +224,6 @@ export default async function ProjectDetail(
                     className="w-full h-auto rounded-lg border border-[#e2ddd0] bg-white"
                   />
                 ))}
-              </div>
-            </section>
-          )}
-
-          {project.links && project.links.length > 0 && (
-            <section className="mt-12">
-              <p className={`${jetbrainsMono.className} ${sectionLabel}`}>
-                Links
-              </p>
-              <div className="flex flex-col items-start gap-2">
-                {project.links.map((link) =>
-                  link.href ? (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group text-[#c15f3c] hover:text-[#a04d30] transition-colors inline-flex items-center gap-2"
-                    >
-                      <span className={`${fraunces.className} text-xl`}>
-                        {link.label}
-                      </span>
-                      <ArrowTopRightOnSquareIcon className="size-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
-                    </a>
-                  ) : (
-                    <span
-                      key={link.label}
-                      aria-disabled="true"
-                      title={link.note}
-                      className="inline-flex items-center gap-2 text-[#b5ad99] select-none cursor-not-allowed"
-                    >
-                      <span className={`${fraunces.className} text-xl line-through decoration-[#d5cfc0]`}>
-                        {link.label}
-                      </span>
-                      {link.note && (
-                        <em className={`${jetbrainsMono.className} text-xs not-italic`}>
-                          ({link.note})
-                        </em>
-                      )}
-                    </span>
-                  )
-                )}
               </div>
             </section>
           )}

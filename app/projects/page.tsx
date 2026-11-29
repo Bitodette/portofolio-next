@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ChevronLeftIcon } from "@heroicons/react/24/outline";
 import ProjectArchive from "../components/ProjectArchive";
+import Reveal from "../components/Reveal";
+import SplitReveal from "../components/SplitReveal";
 import { projects } from "../data/projects";
 import { jetbrainsMono, fraunces } from "../fonts";
 
@@ -19,9 +21,9 @@ export default function Projects() {
             <p className={`${jetbrainsMono.className} block mb-3 uppercase text-[#c15f3c] text-sm tracking-widest`}>
               Projects
             </p>
-            <h1 className={`${fraunces.className} text-4xl sm:text-6xl text-black`}>
+            <SplitReveal as="h1" className={`${fraunces.className} text-4xl sm:text-6xl text-black`}>
               Things I built
-            </h1>
+            </SplitReveal>
           </div>
           <Link
             href="/"
@@ -37,7 +39,9 @@ export default function Projects() {
           {yearRange} · {projects.length} projects
         </p>
 
-        <ProjectArchive />
+        <Reveal>
+          <ProjectArchive />
+        </Reveal>
       </div>
     </main>
   );

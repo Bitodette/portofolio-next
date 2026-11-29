@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fraunces } from "../fonts";
+import { fraunces, jetbrainsMono } from "../fonts";
 
 export default function Navbar() {
   return (
@@ -11,6 +11,17 @@ export default function Navbar() {
         >
           Faried
         </Link>
+        <div className={`${jetbrainsMono.className} hidden items-center gap-6 text-[11px] uppercase tracking-[0.16em] text-[#6b675a] sm:flex`}>
+          <Link href="/#work" className="transition-colors hover:text-[#c15f3c]">
+            Work
+          </Link>
+          <Link href="/#stack" className="transition-colors hover:text-[#c15f3c]">
+            Stack
+          </Link>
+          <Link href="/projects" className="transition-colors hover:text-[#c15f3c]">
+            Archive
+          </Link>
+        </div>
       </div>
     </nav>
   );

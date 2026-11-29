@@ -9,6 +9,8 @@ import {
 } from "@heroicons/react/24/outline";
 import { projects } from "../../data/projects";
 import { jetbrainsMono, inter, fraunces } from "../../fonts";
+import SplitReveal from "../../components/SplitReveal";
+import ScrollImage from "../../components/ScrollImage";
 
 const sectionLabel = "block uppercase text-[#6b675a] text-xs tracking-widest mb-3";
 
@@ -72,9 +74,9 @@ export default async function ProjectDetail(
         </div>
 
         <div className="border-t border-[#e2ddd0] mt-3 pt-10 pb-16">
-          <h1 className={`${fraunces.className} text-5xl sm:text-7xl text-black`}>
+          <SplitReveal as="h1" className={`${fraunces.className} text-5xl sm:text-7xl text-black`}>
             {project.name}
-          </h1>
+          </SplitReveal>
           <p className={`${jetbrainsMono.className} text-[#6b675a] text-sm mt-6`}>
             {project.year}
           </p>
@@ -214,14 +216,10 @@ export default async function ProjectDetail(
               </p>
               <div className="flex flex-col gap-6">
                 {project.images.map((src, index) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <ScrollImage
                     key={src}
                     src={src}
                     alt={`${project.name} image ${index + 1}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-auto rounded-lg border border-[#e2ddd0] bg-white"
                   />
                 ))}
               </div>

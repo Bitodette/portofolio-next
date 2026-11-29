@@ -9,6 +9,9 @@ export default function ProjectArchive() {
         <Link
           key={project.id}
           href={`/projects/${project.id}`}
+          data-preview={project.images?.[0]}
+          data-preview-label={project.name}
+          data-preview-id={project.id}
           className="group grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-8 border-t border-[#e2ddd0] py-10"
         >
           <div className="min-w-0">

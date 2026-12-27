@@ -27,8 +27,8 @@ export default function Navbar() {
       <div className="nav-plate cut-sm nav-links">
         <Link href="/#work">Work</Link>
         <Link href="/#stack">Stack</Link>
-        <Link href="/projects" className="max-[430px]:hidden">Archive</Link>
-        <Link href="/#about" className="max-[430px]:hidden">About</Link>
+        <Link href="/projects" className="max-md:hidden">Archive</Link>
+        <Link href="/#about" className="max-md:hidden">About</Link>
         <Link href="/#contact">Contact</Link>
       </div>
     </nav>

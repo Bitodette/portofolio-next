@@ -8,6 +8,8 @@ export interface Project {
   name: string;
   desc: string;
   year: string;
+  // what I did and in what setting, shown next to the description
+  role: string;
   why?: string;
   problem?: string;
   specs?: ProjectSpec[];
@@ -18,6 +20,14 @@ export interface Project {
     href: string;
   };
   plain?: string;
+  // lead image, used on the home page and at the top of the project page
+  cover: string;
+  // object-position utility for the cover, defaults to object-top
+  coverFocus?: string;
+  // transparent cut-out that floats in front of the cover on the home page,
+  // also shown beside the summary on the project page
+  front?: string;
+  // the rest of the gallery, without the cover
   images?: string[];
   certificate?: string;
   stack?: string[];
@@ -35,6 +45,10 @@ export const projects: Project[] = [
     name: "Spendio",
     desc: "A personal finance tracker for accounts, transactions, transfers, budgets, recurring bills, and savings goals.",
     year: "2026",
+    role: "Full-stack developer, personal project",
+    cover: "/spendio/dashboard.webp",
+    images: ["/spendio/landing.webp"],
+    front: "/spendio/phone-demo.webp",
     plain: "Spendio is an app for managing personal finances. I can add bank accounts, e-wallets, and cash; record income and expenses; move money between accounts; set budgets; schedule repeating bills; and save toward a goal. The dashboard shows my balance, my income and expenses, and where my money went this month.",
     why: "I wanted one place to see where my money went without updating a spreadsheet. It also gave me a reason to build a real backend: an API, a database schema, and auth that I control from end to end.",
     problem: "Spreadsheets get messy when money moves between accounts and bills repeat. Spendio keeps everything connected, so a transaction updates the right balance and the monthly summary at the same time.",
@@ -74,7 +88,7 @@ export const projects: Project[] = [
     desc: "An online store backend covering carts, checkout with tax and shipping, Midtrans payments, and order status updates.",
     year: "2025",
     plain: "In short: customers can browse an online shop, pay with the payment methods they already use (bank transfer, GoPay, QRIS, minimarket), see real delivery prices for their address, and get an order email. My job was making sure all of that works reliably behind the scenes, even when a payment is late or fails and the shop has to put stock back automatically.",
-    why: "This was the final project (UAS) for a course at my university, built in a small team where I owned the backend. I treated it as a test of how far past a CRUD demo I could get: what really happens the moment someone clicks \"pay\", how inventory stays sane when two people buy the last unit, and how a third-party payment always finds its way back into our system.",
+    why: "This was a third-semester course project at my university, built in a small team where I owned the backend. I treated it as a test of how far past a CRUD demo I could get: what really happens the moment someone clicks \"pay\", how inventory stays sane when two people buy the last unit, and how a third-party payment always finds its way back into our system.",
     problem: "The scenario we picked: a small shop owner would normally juggle different tools for cart, shipping quotes, and payments, and those tools never talk to each other. Stepback connects the whole journey: someone can shop and pay step by step through one website, and whenever a payment goes through, fails, or never comes back, the order and the stock update by themselves with no manual fixing.",
     specs: [
       {
@@ -104,14 +118,17 @@ export const projects: Project[] = [
     ],
     result: "For a coursework deadline, it went further than it had to. The full buying journey works: add items, see real shipping prices, pay with popular local options, and if a payment fails, the system reverses the order and puts stock back on its own. Watching a test payment turn into a real order was the most satisfying thing I built that semester. It never saw real customers, and with more time I would clean up a payment file that got too big and make the shipping price lookups faster, since they are the slowest parts of the flow.",
     stack: ["Django", "Django REST Framework", "MariaDB", "SimpleJWT", "Midtrans", "Biteship", "Next.js", "Docker"],
+    role: "Backend developer, university group project",
+    cover: "/stepback/stepback-2.webp",
+    // keeps the headline and first shoe in frame when phones crop the sides
+    coverFocus: "object-left-top",
     images: [
       "/stepback/stepback-1.webp",
-      "/stepback/stepback-2.webp",
       "/stepback/stepback-3.webp",
       "/stepback/stepback-4.webp",
       "/stepback/stepback-5.webp",
-      "/stepback/stepback-6.webp",
-      "/stepback/stepback-7.webp",
+      "/stepback/stepback-checkout.webp",
+      "/stepback/stepback-orders.webp",
     ],
     links: [
       { label: "Live site", note: "not deployed yet" },
@@ -153,7 +170,10 @@ export const projects: Project[] = [
       },
     ],
     result: "We shipped it as a working live app at kelolain.vercel.app, with the API on Fly.io. I was the fullstack developer: most of the Express API, the Prisma schema, the auth and permission flow, and a large part of the React app. The AI and data science work came from my teammates; my job was making their service usable inside the product. The live demo uses a test account (test / admin) if you want to click around.",
-    images: ["/kelola-in/keuangan.webp", "/kelola-in/insight.webp"],
+    role: "Full-stack developer, Dicoding capstone team",
+    cover: "/kelola-in/keuangan.webp",
+    front: "/kelola-in/dashboard.webp",
+    images: ["/kelola-in/insight.webp"],
     stack: ["React", "Vite", "Tailwind CSS", "Express", "Prisma", "PostgreSQL", "Upstash Redis", "Docker"],
     links: [
       { label: "Live demo", href: "https://kelolain.vercel.app" },
@@ -190,7 +210,9 @@ export const projects: Project[] = [
       },
     ],
     result: "On race day the robot ran the entire course from start to finish without ever leaving the line, even though the competition track was more complex than anything I'd tested on before. In terms of lap time, though? It got beaten badly. Standard DC motors, a chunky MDF chassis, and zero racing parts just couldn't keep up with the commercial kits most competitors brought. But the main goal was met: I designed the thing, programmed it, and proved that a closed loop system built from basic components can run stably.",
-    images: ["/line-follower/robot.webp"],
+    role: "Builder and programmer, school competition",
+    cover: "/line-follower/robot.webp",
+    coverFocus: "object-center",
     certificate: "/line-follower/sertifikat-otn-2023.pdf",
   },
 ];

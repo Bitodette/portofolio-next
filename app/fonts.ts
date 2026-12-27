@@ -1,7 +1,13 @@
-import { JetBrains_Mono } from "next/font/google";
-import { Inter } from "next/font/google";
-import { Fraunces } from "next/font/google";
+import { Anybody, Hanken_Grotesk } from "next/font/google";
 
-export const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] });
-export const inter = Inter({ subsets: ["latin"] });
-export const fraunces = Fraunces({ subsets: ["latin"] });
+// wdth is what lets the display face stretch and squeeze during motion.
+export const display = Anybody({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-anybody",
+});
+
+export const body = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-hanken",
+});

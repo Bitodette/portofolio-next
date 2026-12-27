@@ -4,11 +4,10 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { fraunces, jetbrainsMono } from "../fonts";
 
 gsap.registerPlugin(useGSAP);
 
-type Preview = { src?: string; label: string; id: string };
+type Preview = { src: string; label: string };
 
 export default function ProjectPreview() {
   const previewRef = useRef<HTMLDivElement>(null);
@@ -51,9 +50,8 @@ export default function ProjectPreview() {
       if (next !== row) {
         row = next;
         setActive({
-          src: next.dataset.preview || undefined,
+          src: next.dataset.preview ?? "",
           label: next.dataset.previewLabel ?? "",
-          id: next.dataset.previewId ?? "",
         });
         gsap.to(el, {
           autoAlpha: 1,
@@ -64,9 +62,9 @@ export default function ProjectPreview() {
         });
       }
 
-      const half = Math.min(128, window.innerWidth / 2);
+      const half = Math.min(192, window.innerWidth / 2);
       const x = gsap.utils.clamp(half, window.innerWidth - half, event.clientX);
-      const y = gsap.utils.clamp(190, window.innerHeight - 16, event.clientY);
+      const y = gsap.utils.clamp(280, window.innerHeight - 16, event.clientY);
       if (!visible) {
         visible = true;
         gsap.set(el, { x, y });
@@ -91,26 +89,10 @@ export default function ProjectPreview() {
       ref={previewRef}
       aria-hidden="true"
       data-project-preview
-      className="pointer-events-none fixed left-0 top-0 z-40 w-64 overflow-hidden rounded-lg border border-[#e2ddd0] bg-[#f2ece2] opacity-0 shadow-2xl"
+      className="cut-sm invisible pointer-events-none fixed left-0 top-0 z-40 w-96 bg-ink"
     >
-      {active?.src ? (
-        <Image
-          src={active.src}
-          alt=""
-          width={512}
-          height={320}
-          sizes="256px"
-          className="h-40 w-full object-cover"
-        />
-      ) : (
-        <div className="flex h-40 flex-col items-center justify-center gap-2">
-          <span className={`${jetbrainsMono.className} text-xs tracking-widest text-[#6b675a]`}>
-            {active?.id ?? ""}
-          </span>
-          <span className={`${fraunces.className} text-2xl text-[#c15f3c]`}>
-            {active?.label ?? ""}
-          </span>
-        </div>
+      {active && (
+        <Image src={active.src} alt="" width={768} height={480} sizes="384px" className="h-60 w-full object-cover object-top" />
       )}
     </div>
   );

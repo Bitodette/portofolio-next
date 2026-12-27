@@ -1,27 +1,35 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { fraunces, jetbrainsMono } from "../fonts";
 
 export default function Navbar() {
+  const ref = useRef<HTMLElement>(null);
+
+  // Phones only (see globals.css): steps aside going down, returns going up.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      ref.current?.toggleAttribute("data-away", y > last && y > 120);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <nav className="sticky top-0 z-50 border-b border-[#e2ddd0] bg-[#faf9f5]/80 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-7 py-4">
-        <Link
-          href="/"
-          className={`${fraunces.className} text-2xl text-black hover:text-[#c15f3c] transition-colors`}
-        >
-          Faried
-        </Link>
-        <div className={`${jetbrainsMono.className} hidden items-center gap-6 text-[11px] uppercase tracking-[0.16em] text-[#6b675a] sm:flex`}>
-          <Link href="/#work" className="transition-colors hover:text-[#c15f3c]">
-            Work
-          </Link>
-          <Link href="/#stack" className="transition-colors hover:text-[#c15f3c]">
-            Stack
-          </Link>
-          <Link href="/projects" className="transition-colors hover:text-[#c15f3c]">
-            Archive
-          </Link>
-        </div>
+    <nav ref={ref} aria-label="Main" className="nav">
+      <Link href="/" className="nav-plate cut-sm display text-xl">
+        Faried
+      </Link>
+      <div className="nav-plate cut-sm nav-links">
+        <Link href="/#work">Work</Link>
+        <Link href="/#stack">Stack</Link>
+        <Link href="/projects" className="max-[430px]:hidden">Archive</Link>
+        <Link href="/#about" className="max-[430px]:hidden">About</Link>
+        <Link href="/#contact">Contact</Link>
       </div>
     </nav>
   );

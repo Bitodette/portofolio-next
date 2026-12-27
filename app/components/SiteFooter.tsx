@@ -1,49 +1,80 @@
+"use client";
+
+import { useRef } from "react";
 import Link from "next/link";
-import { ArrowUpRightIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
-import { fraunces, inter, jetbrainsMono } from "../fonts";
+import { ArrowUpRightIcon, ArrowUpIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { usePathname } from "next/navigation";
+import { email, github, linkedin } from "../data/links";
+import { mascotViewBox, shards } from "../data/mascot";
+import MascotParts from "./MascotParts";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function SiteFooter() {
+  const ref = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+
+  // The layout keeps this mounted across routes, so re-measure per page.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          defaults: { ease: "power2.out", duration: 1 },
+          scrollTrigger: { trigger: ref.current, start: "top 75%", end: "bottom bottom", scrub: 0.8 },
+        });
+        tl.from("[data-footer-mascot]", { scale: 2.4, transformOrigin: "50% 60%" }, 0).from(
+          "[data-shard]",
+          {
+            x: (i) => shards[i].from[0] * 1.6,
+            y: (i) => shards[i].from[1] * 1.6,
+            rotation: (i) => (i % 2 ? 70 : -70),
+            transformOrigin: "50% 50%",
+          },
+          0
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: ref, dependencies: [pathname], revertOnUpdate: true }
+  );
+
   return (
-    <footer id="contact" className="border-t border-[#e2ddd0] scroll-mt-20">
-      <div className="mx-auto w-full max-w-6xl px-7 py-14">
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className={`${jetbrainsMono.className} mb-3 text-xs uppercase tracking-widest text-[#c15f3c]`}>
-              Contact
-            </p>
-            <p className={`${fraunces.className} text-3xl text-black sm:text-4xl`}>
-              Let&apos;s build something.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-            <a
-              href="https://github.com/Bitodette"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${inter.className} group inline-flex items-center gap-1.5 text-[#6b675a] transition-colors hover:text-[#c15f3c]`}
-            >
-              GitHub
-              <ArrowUpRightIcon className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+    <footer ref={ref} id="contact" className="footer">
+      <div className="footer-main">
+        <div>
+          <h2 className="display text-[clamp(2.75rem,6.5vw,6rem)] text-snow">
+            Let&apos;s build something.
+          </h2>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <a href={`mailto:${email}`} className="button">
+              <EnvelopeIcon className="size-5" />
+              {email}
             </a>
-            <Link
-              href="/projects"
-              className={`${inter.className} group inline-flex items-center gap-1 text-[#6b675a] transition-colors hover:text-[#c15f3c]`}
-            >
-              All projects
-              <ChevronRightIcon className="size-3.5 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <a href={linkedin} target="_blank" rel="noopener noreferrer" className="button button-quiet">
+              LinkedIn
+              <ArrowUpRightIcon className="size-5" />
+            </a>
+            <a href={github} target="_blank" rel="noopener noreferrer" className="button button-quiet">
+              GitHub
+              <ArrowUpRightIcon className="size-5" />
+            </a>
           </div>
         </div>
-
-        <div
-          className={`${jetbrainsMono.className} mt-10 flex items-center justify-between border-t border-[#e2ddd0] pt-5 text-xs text-[#6b675a]`}
-        >
-          <span>© {new Date().getFullYear()} Faried</span>
-          <a href="#" className="transition-colors hover:text-[#c15f3c]">
-            Back to top ↑
-          </a>
-        </div>
+        <svg data-footer-mascot viewBox={mascotViewBox} className="footer-mascot" aria-hidden="true">
+          <MascotParts />
+        </svg>
+      </div>
+      <div className="footer-base">
+        <span>© {new Date().getFullYear()} Faried</span>
+        <Link href="/projects" className="link">All projects</Link>
+        <a href="#" className="inline-flex items-center gap-2 link">
+          Back to top
+          <ArrowUpIcon className="size-4" />
+        </a>
       </div>
     </footer>
   );

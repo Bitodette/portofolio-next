@@ -24,6 +24,8 @@ export default function ProjectPreview() {
     let row: HTMLElement | null = null;
     let visible = false;
 
+    // The fades below must not use `overwrite: true`: it kills every tween on the
+    // element, xTo and yTo included, and the preview stops following the cursor.
     const hide = contextSafe!(() => {
       if (!row) return;
       row = null;
@@ -33,7 +35,7 @@ export default function ProjectPreview() {
         scale: 0.9,
         duration: 0.2,
         ease: "power2.in",
-        overwrite: true,
+        overwrite: "auto",
       });
     });
 
@@ -58,28 +60,36 @@ export default function ProjectPreview() {
           scale: 1,
           duration: 0.25,
           ease: "power2.out",
-          overwrite: true,
+          overwrite: "auto",
         });
       }
 
       const half = Math.min(192, window.innerWidth / 2);
       const x = gsap.utils.clamp(half, window.innerWidth - half, event.clientX);
-      const y = gsap.utils.clamp(280, window.innerHeight - 16, event.clientY);
-      if (!visible) {
+      // Sits above the cursor, or below it where there is no room above.
+      const above = event.clientY >= 280;
+      const y = Math.min(event.clientY + (above ? 0 : 300), window.innerHeight - 16);
+      if (visible) {
+        xTo(x);
+        yTo(y);
+      } else {
+        // appears at the cursor instead of flying in from where it last was
         visible = true;
-        gsap.set(el, { x, y });
+        xTo(x, x);
+        yTo(y, y);
       }
-      xTo(x);
-      yTo(y);
     });
 
     document.addEventListener("pointermove", move);
     document.addEventListener("pointerdown", hide);
+    // no pointermove fires once the cursor is outside the window
+    document.documentElement.addEventListener("pointerleave", hide);
     window.addEventListener("scroll", hide, { passive: true });
 
     return () => {
       document.removeEventListener("pointermove", move);
       document.removeEventListener("pointerdown", hide);
+      document.documentElement.removeEventListener("pointerleave", hide);
       window.removeEventListener("scroll", hide);
     };
   }, []);

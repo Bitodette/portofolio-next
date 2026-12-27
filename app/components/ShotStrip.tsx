@@ -15,7 +15,17 @@ export default function ShotStrip({ images, name }: { images: string[]; name: st
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Phones swipe through the shots themselves (see .strip); here they just arrive.
+      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-strip-item]", {
+          x: () => window.innerWidth * 0.6,
+          duration: 0.9,
+          stagger: 0.08,
+          ease: "expo.out",
+          scrollTrigger: { trigger: ref.current, start: "top 75%" },
+        });
+      });
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         const section = ref.current!;
         const track = section.querySelector<HTMLElement>("[data-strip-track]")!;
         const stage = section.querySelector<HTMLElement>("[data-strip-stage]")!;
@@ -67,7 +77,7 @@ export default function ShotStrip({ images, name }: { images: string[]; name: st
         <div data-strip-track className="strip-track">
           {images.map((src, index) => (
             <div key={src} data-strip-item className="strip-item cut">
-              <Image src={src} alt={`${name} screenshot ${index + 2}`} fill sizes="(min-width: 768px) 84vw, 72vh" className="object-cover object-top" />
+              <Image src={src} alt={`${name} screenshot ${index + 2}`} fill sizes="(min-width: 768px) 84vw, 86vw" className="object-cover object-top" />
             </div>
           ))}
         </div>

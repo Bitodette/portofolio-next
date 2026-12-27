@@ -33,7 +33,7 @@ const DWELL = 0.2;
 // Phones get their own show: every project is a full screen that opens over the
 // last one, by turns wiping in from the right, rising, or opening like the lens.
 // globals.css (.journey, max-width 767px) sizes the section from these too.
-const PHONE = { zoomIn: 1.5, intro: 0.2, enter: 0.7, dwell: 0.5, endDwell: 0.15 };
+const PHONE = { zoomIn: 1.5, intro: 0.2, enter: 0.7, dwell: 0.4, endDwell: 0.15 };
 const entrances = ["side", "rise", "lens", "side"] as const;
 const wipes = {
   side: [
@@ -267,17 +267,16 @@ export default function LensJourney() {
             panels.forEach((panel, i) => {
               const how = entrances[i % entrances.length];
               const { start, leg } = openScene(panel, under, how);
-              const stay = leg + H * PHONE.dwell;
-              const shot = panel.querySelector<HTMLElement>("[data-shot]")!;
-              const front = panel.querySelector("[data-front]");
               const from = how === "side" ? { x: W * 0.6 } : how === "rise" ? { y: H * 0.25 } : { scale: 0.5 };
+              const arrive = { x: 0, y: 0, scale: 1, rotation: 0, duration: leg, ease: "power2.out" };
 
+              // Screenshots land whole and hold still, so they can be looked at.
               tl!
-                .fromTo(panel.querySelector("[data-name]"), from, { x: 0, y: 0, scale: 1, duration: leg, ease: "power2.out" }, start)
-                // the wide screenshot travels right to left behind its window
-                .fromTo(shot, { x: 0 }, { x: () => shot.parentElement!.clientWidth - shot.offsetWidth, duration: stay - leg * 0.4 }, start + leg * 0.4);
-              if (front) {
-                tl!.fromTo(front, { yPercent: 75, rotation: 9 }, { yPercent: 0, rotation: 0, duration: leg * 1.15, ease: "power2.out" }, start + leg * 0.3);
+                .fromTo(panel.querySelector("[data-name]"), from, arrive, start)
+                .fromTo(panel.querySelector("[data-frame]"), { x: -W * 0.35, scale: 0.8 }, arrive, start);
+              const partner = panel.querySelector("[data-front], [data-second]");
+              if (partner) {
+                tl!.fromTo(partner, { x: W * 0.3, y: H * 0.3, rotation: 10 }, { ...arrive, duration: leg * 0.85 }, start + leg * 0.25);
               }
               at += H * PHONE.dwell;
               under = panel;
@@ -436,7 +435,7 @@ export default function LensJourney() {
               </div>
 
               {projects.map((project, index) => (
-                <article key={project.id} data-panel data-stop className="panel" style={{ "--col": cell(index).col, "--row": cell(index).row } as CSSProperties}>
+                <article key={project.id} data-panel data-stop className="panel" style={{ "--col": cell(index).col, "--row": cell(index).row, "--ratio": project.coverRatio ?? 16 / 9 } as CSSProperties}>
                   <Link
                     href={`/projects/${project.id}`}
                     className={`panel-link group ${index % 2 ? "panel-flip" : ""}`}
@@ -448,10 +447,15 @@ export default function LensJourney() {
                           src={project.cover}
                           alt={`${project.name} preview`}
                           fill
-                          sizes="(min-width: 768px) 66vw, 200vw"
+                          sizes="(min-width: 768px) 66vw, 100vw"
                           className={`object-cover ${project.coverFocus ?? "object-top"}`}
                         />
                       </div>
+                      {project.second && (
+                        <div data-second className="panel-second cut">
+                          <Image src={project.second} alt="" fill sizes="(min-width: 768px) 1px, 86vw" className="object-cover object-top" />
+                        </div>
+                      )}
                       {project.front && (
                         <Image
                           data-front

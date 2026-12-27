@@ -24,6 +24,10 @@ export interface Project {
   cover: string;
   // object-position utility for the cover, defaults to object-top
   coverFocus?: string;
+  // width / height of the cover on phones, where it is shown whole; defaults to 16 / 9
+  coverRatio?: number;
+  // phones only: a second screenshot next to the cover, for projects without `front`
+  second?: string;
   // transparent cut-out that floats in front of the cover on the home page,
   // also shown beside the summary on the project page
   front?: string;
@@ -47,6 +51,7 @@ export const projects: Project[] = [
     year: "2026",
     role: "Full-stack developer, personal project",
     cover: "/spendio/dashboard.webp",
+    coverRatio: 1.6,
     images: ["/spendio/landing.webp"],
     front: "/spendio/phone-demo.webp",
     plain: "Spendio is an app for managing personal finances. I can add bank accounts, e-wallets, and cash; record income and expenses; move money between accounts; set budgets; schedule repeating bills; and save toward a goal. The dashboard shows my balance, my income and expenses, and where my money went this month.",
@@ -120,6 +125,7 @@ export const projects: Project[] = [
     stack: ["Django", "Django REST Framework", "MariaDB", "SimpleJWT", "Midtrans", "Biteship", "Next.js", "Docker"],
     role: "Backend developer, university group project",
     cover: "/stepback/stepback-2.webp",
+    second: "/stepback/stepback-5.webp",
     // keeps the headline and first shoe in frame when phones crop the sides
     coverFocus: "object-left-top",
     images: [
@@ -212,6 +218,7 @@ export const projects: Project[] = [
     result: "On race day the robot ran the entire course from start to finish without ever leaving the line, even though the competition track was more complex than anything I'd tested on before. In terms of lap time, though? It got beaten badly. Standard DC motors, a chunky MDF chassis, and zero racing parts just couldn't keep up with the commercial kits most competitors brought. But the main goal was met: I designed the thing, programmed it, and proved that a closed loop system built from basic components can run stably.",
     role: "Builder and programmer, school competition",
     cover: "/line-follower/robot.webp",
+    coverRatio: 4 / 3,
     coverFocus: "object-center",
     certificate: "/line-follower/sertifikat-otn-2023.pdf",
   },

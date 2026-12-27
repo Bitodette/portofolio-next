@@ -450,17 +450,18 @@
     }
   }
 
-  .intro-bio {
+  .intro-bio,
+  .panel-second {
     display: none;
   }
 
   /* ---------- home on phones: one full screen per project ---------- */
   @media (max-width: 767px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    /* 1 screen + PHONE in LensJourney.tsx: 1.5 + 0.2 + 1.2 per project + 0.85 + 1.2.
+    /* 1 screen + PHONE in LensJourney.tsx: 1.5 + 0.2 + 1.1 per project + 0.85 + 1.2.
        lvh, so nothing shows underneath when the URL bar slides away. */
     .journey {
       --bar: calc(100lvh - 100svh);
-      height: calc(100lvh * (4.75 + 1.2 * var(--n)));
+      height: calc(100lvh * (4.75 + 1.1 * var(--n)));
     }
     .journey-anchor {
       top: 150lvh;
@@ -545,18 +546,37 @@
     .panel-media {
       margin-inline: -1.25rem;
     }
-    .panel-frame {
+    .panel-media {
       container-type: size;
     }
-    /* Wider than its window on purpose: scrolling pans across it. */
-    .panel-frame > img {
-      width: max(100%, 160cqh) !important;
-      max-width: none;
+    /* Whole screenshots: the cover up top, its phone or second shot below right. */
+    .panel-frame {
+      width: min(100%, 100cqh * var(--ratio));
+      height: auto;
+      aspect-ratio: var(--ratio);
+    }
+    .panel-media:has(> :only-child) {
+      display: grid;
+      place-content: center;
+      grid-template-columns: 100%;
+      justify-items: center;
+    }
+    .panel-frame:has(+ .panel-second),
+    .panel-second {
+      width: min(86%, 92cqh);
+    }
+    .panel-second {
+      display: block;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
     }
     .panel-front {
       right: 1.25rem;
-      bottom: -3%;
-      height: 96%;
+      bottom: 0;
+      height: 78%;
     }
     .track-end {
       background: var(--color-amber);
@@ -797,34 +817,29 @@
       clip-path: inset(14% 24%);
     }
   }
-  @media (max-width: 767px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @media (max-width: 767px) {
     .zoom {
-      height: 240lvh;
       padding: 0;
-      background: var(--color-amber);
-    }
-    .zoom-stage {
-      position: sticky;
-      top: 0;
-      height: 100lvh;
-      overflow: clip;
     }
     .zoom-frame {
-      height: 100%;
-      aspect-ratio: auto;
-      container-type: size;
-      clip-path: inset(12% 14%);
+      aspect-ratio: var(--ratio);
     }
-    .zoom-frame > img {
-      width: max(100%, 160cqh) !important;
-      max-width: none;
+    .strip {
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.25rem;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
     }
     .strip-item {
-      width: 72svh;
-      aspect-ratio: 16 / 10;
+      width: 86vw;
+      aspect-ratio: 16 / 9;
+      scroll-snap-align: start;
+    }
+    .strip-item:only-child {
+      width: calc(100vw - 2.5rem);
     }
   }
-  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 768px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .strip {
       overflow: visible;
       padding: 0;

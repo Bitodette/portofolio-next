@@ -96,7 +96,7 @@ export default async function ProjectDetail(props: PageProps<"/projects/[id]">) 
         </div>
       </header>
 
-      <ZoomShot src={project.cover} alt={`${project.name} main view`} focus={project.coverFocus} />
+      <ZoomShot src={project.cover} alt={`${project.name} main view`} focus={project.coverFocus} ratio={project.coverRatio} />
 
       <div className="on-snow gutter grid gap-20 py-24 md:gap-28 md:py-36">
         {project.plain && (

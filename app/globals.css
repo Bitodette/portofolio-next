@@ -153,7 +153,8 @@
     outline-offset: -2px;
   }
 
-  @media (max-width: 350px) {
+  /* narrow phones: keeps the menu clear of the logo */
+  @media (max-width: 380px) {
     .nav {
       padding-inline: 0.6rem;
     }
@@ -161,7 +162,7 @@
       padding-inline: 0.8rem;
     }
     .nav-links {
-      gap: 0.7rem;
+      gap: 0.55rem;
       font-size: 0.9rem;
     }
   }

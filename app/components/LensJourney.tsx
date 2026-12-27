@@ -365,7 +365,7 @@ export default function LensJourney() {
           toX(e.clientX / W - 0.5);
           toY(e.clientY / H - 0.5);
         };
-        window.addEventListener("pointermove", onMove);
+        if (!phone) window.addEventListener("pointermove", onMove);
 
         // Tabbing to a project that is off to the side scrolls the page to it.
         const onFocus = (e: FocusEvent) => {

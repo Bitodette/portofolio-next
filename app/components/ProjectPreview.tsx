@@ -15,7 +15,8 @@ export default function ProjectPreview() {
 
   useGSAP((context, contextSafe) => {
     const el = previewRef.current;
-    if (!el) return;
+    // touch-only screens have no hover, so nothing is set up there
+    if (!el || window.matchMedia("(any-pointer: coarse) and (any-hover: none)").matches) return;
 
     gsap.set(el, { autoAlpha: 0, scale: 0.9, xPercent: -50, yPercent: -110 });
 

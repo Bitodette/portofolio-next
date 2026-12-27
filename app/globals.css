@@ -72,9 +72,11 @@
     font-weight: 600;
     transition: background-color 0.2s, color 0.2s;
   }
-  .button:hover {
-    background: var(--color-snow);
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .button:hover {
+      background: var(--color-snow);
+      color: var(--color-ink);
+    }
   }
   .button:focus-visible {
     outline-color: var(--color-amber);
@@ -84,9 +86,11 @@
     background: var(--color-frost);
     color: var(--color-ink);
   }
-  .on-snow .button:hover {
-    background: var(--color-sky);
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .on-snow .button:hover {
+      background: var(--color-sky);
+      color: var(--color-ink);
+    }
   }
 
   .link {
@@ -95,8 +99,10 @@
     text-underline-offset: 0.25em;
     transition: text-decoration-thickness 0.2s;
   }
-  .link:hover {
-    text-decoration-thickness: 4px;
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-thickness: 4px;
+    }
   }
 
   .gutter {
@@ -145,8 +151,10 @@
     text-underline-offset: 0.35em;
     text-decoration-thickness: 2px;
   }
-  .nav-links a:hover {
-    text-decoration-line: underline;
+  @media (hover: hover) {
+    .nav-links a:hover {
+      text-decoration-line: underline;
+    }
   }
   .nav-links a:focus-visible {
     outline-width: 2px;
@@ -289,8 +297,13 @@
     font-stretch: 100%;
     transition: font-stretch 0.5s var(--ease-out-expo);
   }
-  .end-link:is(:hover, :focus-visible) {
+  .end-link:focus-visible {
     font-stretch: 125%;
+  }
+  @media (hover: hover) {
+    .end-link:hover {
+      font-stretch: 125%;
+    }
   }
   .end-link svg {
     display: inline;
@@ -760,8 +773,13 @@
     transition: font-stretch 0.5s var(--ease-out-expo);
     font-stretch: 100%;
   }
-  .index-row:is(:hover, :focus-visible) .index-name {
+  .index-row:focus-visible .index-name {
     font-stretch: 150%;
+  }
+  @media (hover: hover) {
+    .index-row:hover .index-name {
+      font-stretch: 150%;
+    }
   }
   @media (min-width: 900px) {
     .index-row {
@@ -899,7 +917,12 @@
     font-stretch: 90%;
     transition: font-stretch 0.6s var(--ease-out-expo);
   }
-  .next:is(:hover, :focus-visible) .next-name {
+  .next:focus-visible .next-name {
     font-stretch: 130%;
+  }
+  @media (hover: hover) {
+    .next:hover .next-name {
+      font-stretch: 130%;
+    }
   }
 }
